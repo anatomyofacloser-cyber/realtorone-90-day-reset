@@ -1,7 +1,18 @@
 /**
- * Every WhatsApp button on the page uses this URL.
- * PLACEHOLDER — replace 000000000000 with the RealtorOne number
- * (country code, digits only, no plus sign).
- * Example: "https://wa.me/9715XXXXXXXX"
+ * Live links for the funnel. Payment links are not stored here.
+ * The owner sends each payment link personally on WhatsApp.
+ *
+ * WHATSAPP_NUMBER: country code, digits only, no plus sign.
  */
-var WHATSAPP_URL = "https://wa.me/000000000000";
+
+/** India, +91 8220099055. Digits only, no plus sign. */
+var WHATSAPP_NUMBER = "918220099055";
+
+/** Optional scheduling page. Leave empty. Booking is confirmed on WhatsApp. */
+var CALENDAR_URL = "";
+
+/** Fixed Google Meet room for the 15-min strategy call and the 20-min team pitch. */
+var MEET_URL = "https://meet.google.com/mgp-asou-edw";
+
+/** Optional. A form or inbox for team proposals. Empty uses WhatsApp. */
+var TEAM_PROPOSAL_URL = "";

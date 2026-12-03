@@ -1,17 +1,24 @@
 # RealtorOne 90-Day Reset
 
-Client landing page for Dubai realtors. One public link, meant to be shared on WhatsApp.
+Landing page for Dubai realtors and team leaders. Share one link on WhatsApp. The page walks someone from a free diagnosis to a call or the AED 299 audit, then to a founding package.
 
 https://anatomyofacloser-cyber.github.io/realtorone-90-day-reset/
 
-The page offers a free 90-day diagnosis, a AED 299 commission audit credited toward a package, and founding packages (Foundation AED 2,000, Growth AED 3,000, Premium AED 5,000). Team plans are listed from AED 15,000. Founding prices run until 31 December 2026. Delivery starts 5 January 2027.
-
 Targets of AED 50K, 100K, and 500K are goals a realtor chooses. They are not guaranteed commissions.
 
-Every WhatsApp button reads its link from `docs/config.js`. The number there is a placeholder until it is replaced.
+## Links
 
-```js
-var WHATSAPP_URL = "https://wa.me/000000000000";
-```
+Every WhatsApp button uses `WHATSAPP_NUMBER` in `docs/config.js` (`918220099055`).
+
+Strategy calls and 20-minute team pitches are confirmed on WhatsApp. They happen in the fixed Google Meet room in `MEET_URL`. `CALENDAR_URL` stays empty unless a scheduling page is added later.
+
+There are no payment URLs on the site. Reserve buttons open WhatsApp and ask for a payment link, which is sent personally.
+
+## Deep links
+
+- https://anatomyofacloser-cyber.github.io/realtorone-90-day-reset/
+- https://anatomyofacloser-cyber.github.io/realtorone-90-day-reset/?step=audit
+- https://anatomyofacloser-cyber.github.io/realtorone-90-day-reset/?step=packages
+- https://anatomyofacloser-cyber.github.io/realtorone-90-day-reset/?track=team
 
 Source files live in `docs/`. A push to `main` runs `.github/workflows/pages.yml`, which publishes that folder with GitHub Actions.

@@ -17,6 +17,7 @@ There are no payment URLs on the site. Reserve buttons open WhatsApp and ask for
 ## Deep links
 
 - https://anatomyofacloser-cyber.github.io/realtorone-90-day-reset/
+- https://anatomyofacloser-cyber.github.io/realtorone-90-day-reset/?step=outcomes
 - https://anatomyofacloser-cyber.github.io/realtorone-90-day-reset/?step=audit
 - https://anatomyofacloser-cyber.github.io/realtorone-90-day-reset/?step=packages
 - https://anatomyofacloser-cyber.github.io/realtorone-90-day-reset/?track=team

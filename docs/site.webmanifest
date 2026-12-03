@@ -1,0 +1,23 @@
+{
+  "name": "RealtorOne 90-Day Reset",
+  "short_name": "90-Day Reset",
+  "description": "90-Day Reset for Dubai realtors. Free diagnosis, a AED 299 audit, and founding packages.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#f3efe6",
+  "theme_color": "#f3efe6",
+  "icons": [
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "favicon-32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    }
+  ]
+}

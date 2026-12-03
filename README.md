@@ -1,16 +1,17 @@
 # RealtorOne 90-Day Reset
 
-Team briefing for the offer and execution plan prepared December 3, 2026.
-
-Public page, once GitHub Pages is publishing from `main`:
+Client landing page for Dubai realtors. One public link, meant to be shared on WhatsApp.
 
 https://anatomyofacloser-cyber.github.io/realtorone-90-day-reset/
 
-The site states the plan. It does not add prices, conversion rates, or guarantees.
+The page offers a free 90-day diagnosis, a AED 299 commission audit credited toward a package, and founding packages (Foundation AED 2,000, Growth AED 3,000, Premium AED 5,000). Team plans are listed from AED 15,000. Founding prices run until 31 December 2026. Delivery starts 5 January 2027.
 
-- Goal: AED 100,000 collected by December 31, 2026.
-- Defensible plan: AED 50,000 to 70,000. AED 100,000 is reachable only if 2 to 3 team or brokerage deals close.
-- All prices, conversion rates, and revenue figures are estimates and proposals, not confirmed RealtorOne prices or benchmarks.
-- Targets are not guaranteed commissions.
+Targets of AED 50K, 100K, and 500K are goals a realtor chooses. They are not guaranteed commissions.
 
-Source files are in `docs/`. Pushing to `main` runs `.github/workflows/pages.yml`, which publishes that folder with GitHub Actions.
+Every WhatsApp button reads its link from `docs/config.js`. The number there is a placeholder until it is replaced.
+
+```js
+var WHATSAPP_URL = "https://wa.me/000000000000";
+```
+
+Source files live in `docs/`. A push to `main` runs `.github/workflows/pages.yml`, which publishes that folder with GitHub Actions.

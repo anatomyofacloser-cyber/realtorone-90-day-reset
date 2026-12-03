@@ -4,17 +4,17 @@
   var GAP_COPY = {
     branding: {
       label: "Branding",
-      why: "Your profile and digital identity are the weak point you named.",
-      packageName: "Growth",
-      price: 3000,
-      payKey: "growth"
+      why: "Your profile and digital identity are the weak point you named. The most complete way to work on that is the flagship programme.",
+      packageName: "90-Day Personal Branding Programme",
+      price: 4200,
+      payKey: "flagship"
     },
     content: {
       label: "Content",
-      why: "Content is the thin spot in your answers.",
-      packageName: "Growth",
-      price: 3000,
-      payKey: "growth"
+      why: "Content is the thin spot in your answers. The flagship programme is the done-for-you content system.",
+      packageName: "90-Day Personal Branding Programme",
+      price: 4200,
+      payKey: "flagship"
     },
     research: {
       label: "Research",
@@ -176,17 +176,68 @@
     el.setAttribute("rel", "noopener noreferrer");
   }
 
+  var OFFERS = {
+    flagship: { name: "the 90-Day Personal Branding Programme", price: 4200, two: [2150, 2150], three: [1450, 1450, 1450] },
+    foundation: { name: "the Foundation package", price: 2000 },
+    growth: { name: "the Growth package", price: 3000 },
+    premium: { name: "the Premium package", price: 5000 },
+    audit: { name: "the Commission Audit", price: 299 }
+  };
+
+  function splitParts(price, n) {
+    var total = price + 50 * n;
+    var base = Math.floor(total / n);
+    var extra = total % n;
+    var parts = [];
+    for (var i = 0; i < n; i++) parts.push(base + (i < extra ? 1 : 0));
+    return parts;
+  }
+
+  function planParts(offer, count) {
+    if (count === 2 && offer.two) return offer.two.slice();
+    if (count === 3 && offer.three) return offer.three.slice();
+    return splitParts(offer.price, count);
+  }
+
+  function payText(offer, parts) {
+    var full = "Hi, I'm interested in " + offer.name + " (AED " + offer.price.toLocaleString("en-US") + "). Please send me the payment link.";
+    if (!parts) return full;
+    var total = 0;
+    for (var i = 0; i < parts.length; i++) total += parts[i];
+    var same = true;
+    for (var j = 1; j < parts.length; j++) if (parts[j] !== parts[0]) same = false;
+    var detail = same
+      ? (parts.length + " monthly payments of AED " + parts[0].toLocaleString("en-US"))
+      : ("monthly payments of " + parts.map(function (p) { return "AED " + p.toLocaleString("en-US"); }).join(", "));
+    return "Hi, I'm interested in " + offer.name + ". I'd like " + detail + " (AED " + total.toLocaleString("en-US") + " total). Please send me the payment link.";
+  }
+
   function setPayButton(el) {
-    var key = el.getAttribute("data-pay");
-    var labels = {
-      audit: "the Commission Audit (AED 299)",
-      foundation: "the Foundation package (AED 2,000)",
-      growth: "the Growth package (AED 3,000)",
-      premium: "the Premium package (AED 5,000)"
-    };
-    if (!labels[key]) return;
-    var text = "Hi, I'm interested in " + labels[key] + ". Please send me the payment link.";
-    bindAnchor(el, waLink(text));
+    var offer = OFFERS[el.getAttribute("data-pay")];
+    if (!offer) return;
+    bindAnchor(el, waLink(payText(offer, null)));
+  }
+
+  function renderPays(container) {
+    var offer = OFFERS[container.getAttribute("data-pays")];
+    if (!offer) return;
+    container.innerHTML = "";
+    var plans = [null, planParts(offer, 2), planParts(offer, 3)];
+    for (var i = 0; i < plans.length; i++) {
+      var parts = plans[i];
+      var link = document.createElement("a");
+      link.className = i === 0 ? "btn btn-brass" : "btn btn-line";
+      if (!parts) {
+        link.textContent = "In full · AED " + offer.price.toLocaleString("en-US");
+      } else {
+        var same = parts.every(function (p) { return p === parts[0]; });
+        link.textContent = same
+          ? (parts.length + " × AED " + parts[0].toLocaleString("en-US"))
+          : (parts.length + " payments");
+      }
+      bindAnchor(link, waLink(payText(offer, parts)));
+      container.appendChild(link);
+    }
   }
 
   var latest = null;
@@ -301,6 +352,12 @@
   function initLinks() {
     var nodes = document.querySelectorAll("[data-pay]");
     for (var i = 0; i < nodes.length; i++) setPayButton(nodes[i]);
+    var payGroups = document.querySelectorAll("[data-pays]");
+    for (var g = 0; g < payGroups.length; g++) renderPays(payGroups[g]);
+    var custom = document.querySelectorAll("[data-wa-text]");
+    for (var w = 0; w < custom.length; w++) {
+      bindAnchor(custom[w], waLink(custom[w].getAttribute("data-wa-text")));
+    }
 
     bindAnchor(document.getElementById("book-call"), waLink(strategyMessage("")));
     bindAnchor(document.getElementById("book-call-2"), waLink(strategyMessage("")));
@@ -366,7 +423,8 @@
     var step = params.get("step");
     var track = params.get("track");
     var target = "";
-    if (step === "audit") target = "audit";
+    if (step === "outcomes") target = "outcomes";
+    else if (step === "audit") target = "audit";
     else if (step === "packages") target = "packages";
     else if (track === "team") target = "track-b";
     if (!target) return;
@@ -388,10 +446,29 @@
     }
   }
 
+  function initCountdown() {
+    var el = document.getElementById("count-text");
+    if (!el) return;
+    function tick() {
+      var end = new Date("2026-12-31T23:59:59+04:00").getTime();
+      var diff = end - Date.now();
+      if (diff <= 0) {
+        el.textContent = "Founding prices have ended.";
+        return;
+      }
+      var days = Math.floor(diff / 86400000);
+      var hours = Math.floor((diff % 86400000) / 3600000);
+      el.textContent = days + " days, " + hours + " hours left";
+    }
+    tick();
+    window.setInterval(tick, 60000);
+  }
+
   initLinks();
   initForm();
   initStepper();
   initPathButtons();
+  initCountdown();
   initDeepLink();
 
   window.RealtorOneFlow = {
